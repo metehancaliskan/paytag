@@ -1,5 +1,7 @@
 # Paytag
 
+[![Pay me on Paytag](https://paytag-six.vercel.app/api/badge/gh/metehancaliskan)](https://paytag-six.vercel.app/p/gh/metehancaliskan)
+
 **Send money to a GitHub or X username, before that person has a wallet — and
 let them cash it out in Turkish lira without ever seeing a blockchain.**
 
@@ -297,6 +299,8 @@ All on **Stellar testnet**.
 
 Transaction hashes for deposit, claim and refund:
 [docs/evidence/tx-hashes.md](docs/evidence/tx-hashes.md).
+Every escrow event since launch, who sent, who claimed and who lent afterwards:
+[docs/evidence/onchain-usage.md](docs/evidence/onchain-usage.md).
 
 ---
 
