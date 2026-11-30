@@ -17,6 +17,7 @@ import {
 import { fetchGithubProfile, type GithubProfile } from "@/lib/github";
 import ProfilePanel from "@/components/ProfilePanel";
 import ShareLink from "@/components/ShareLink";
+import BadgeSnippet from "@/components/BadgeSnippet";
 import { PersonCardDetail, NoCardYet } from "@/components/PersonCard";
 import Avatar from "@/components/Avatar";
 import { avatarUrl } from "@/lib/cards";
@@ -115,6 +116,7 @@ export default async function ProfilePage({ params }: Params) {
             <NoCardYet handle={r.handle} kind={r.kind} />
           )}
           <ShareLink path={`/p/${r.slug}/${r.handle}`} />
+          <BadgeSnippet slug={r.slug} handle={r.handle} />
         </aside>
       </div>
 

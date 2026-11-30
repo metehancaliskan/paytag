@@ -4,6 +4,7 @@ import { useCallback, useEffect, useId, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useWallet } from "./WalletProvider";
 import CopyButton from "./CopyButton";
+import NotifyRecipient from "./NotifyRecipient";
 import { usePrice } from "./usePrice";
 import {
   buildDeposit,
@@ -371,6 +372,12 @@ export default function SendForm({
                 Send more
               </button>
             </div>
+            <NotifyRecipient
+              kind={kind}
+              handle={handle}
+              amount={fromUnits(sent.units, sent.decimals)}
+              symbol={sent.symbol}
+            />
           </div>
         </div>
       </div>

@@ -1,15 +1,7 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
 import CopyButton from "./CopyButton";
-
-// The page origin, read without an effect and without a hydration mismatch:
-// React uses the server snapshot ("") while rendering on the server and during
-// hydration, then swaps in the client value. Nothing to subscribe to — the
-// origin never changes for the life of the document.
-const NO_SUBSCRIBE = () => () => {};
-const clientOrigin = () => window.location.origin;
-const serverOrigin = () => "";
+import { useOrigin } from "./useOrigin";
 
 /**
  * The shareable pay link for an identity.
@@ -19,11 +11,7 @@ const serverOrigin = () => "";
  * and in production without a NEXT_PUBLIC_SITE_URL to keep in sync.
  */
 export default function ShareLink({ path }: { path: string }) {
-  const origin = useSyncExternalStore(
-    NO_SUBSCRIBE,
-    clientOrigin,
-    serverOrigin,
-  );
+  const origin = useOrigin();
   const url = origin ? `${origin}${path}` : path;
 
   return (

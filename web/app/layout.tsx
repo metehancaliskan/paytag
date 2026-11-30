@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import Script from "next/script";
 import "./globals.css";
 import { WalletProvider } from "@/components/WalletProvider";
 import { IS_TESTNET } from "@/lib/config";
@@ -48,6 +49,15 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           {children}
 
         </WalletProvider>
+        {/* Vercel Web Analytics: page views only, cookieless, nothing stored on
+            the visitor's device. Loaded as the plain script rather than through
+            @vercel/analytics, because adding that package re-resolved the
+            wallet kit's WalletConnect dependencies — the mobile wallet path —
+            for the sake of a page counter. The script tracks client-side
+            navigation on its own. It counts nothing, and 404s harmlessly, until
+            Web Analytics is switched on for the project in the Vercel
+            dashboard. */}
+        <Script src="/_vercel/insights/script.js" strategy="afterInteractive" />
       </body>
     </html>
   );
