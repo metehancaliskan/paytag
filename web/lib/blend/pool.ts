@@ -269,6 +269,23 @@ export function splitWithdraw(
   return { supply, collateral };
 }
 
+/**
+ * What to ask back to empty a position completely.
+ *
+ * Over-asking is safe: the pool settles each request down to whatever that
+ * position is worth at the ledger it runs in, which is the only way to empty
+ * one that grows between the read and the click. But only for a kind that is
+ * actually held: the pool rejects a request against a position that does not
+ * exist, so asking for collateral nobody posted fails the whole transaction.
+ */
+export function withdrawAll(position: { supply: bigint; collateral: bigint }): {
+  supply: bigint;
+  collateral: bigint;
+} {
+  const all = (held: bigint) => (held > 0n ? held * 2n + 1_000_000n : 0n);
+  return { supply: all(position.supply), collateral: all(position.collateral) };
+}
+
 export async function buildClaim(
   from: string,
   reserveTokenIds: readonly number[],

@@ -30,6 +30,7 @@ import {
   loadReserve,
   reserveAssets,
   splitWithdraw,
+  withdrawAll as blendWithdrawAll,
   supplyEmissionId,
 } from "@/lib/blend/pool";
 import { XOXNO_APP_URL, XOXNO_ENABLED } from "@/lib/xoxno/config";
@@ -474,15 +475,11 @@ export default function EarnPanel() {
                       onClick={() =>
                         void run(`Took back all your ${row.token.symbol}`, () =>
                           venue === "blend"
-                            ? blendWithdraw(address, row.token.contractId, {
-                                // Over-asking is safe: the pool settles it down
-                                // to whatever the position is worth at that
-                                // ledger, which is the only way to empty one
-                                // that grows between the read and the click.
-                                supply: row.lent.supply * 2n + 1_000_000n,
-                                collateral:
-                                  row.lent.collateral * 2n + 1_000_000n,
-                              })
+                            ? blendWithdraw(
+                                address,
+                                row.token.contractId,
+                                blendWithdrawAll(row.lent),
+                              )
                             : xoxnoWithdrawAll(
                                 address,
                                 accountId!,

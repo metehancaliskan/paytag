@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   borrowEmissionId,
   splitWithdraw,
+  withdrawAll,
   supplyEmissionId,
   toBTokens,
   toUnderlying,
@@ -106,5 +107,18 @@ describe("splitWithdraw", () => {
       collateral: 0n,
     });
     expect(splitWithdraw(0n, position)).toEqual({ supply: 0n, collateral: 0n });
+  });
+});
+
+describe("withdrawAll", () => {
+  it("over-asks every position that is held, so one that grew is still emptied", () => {
+    const got = withdrawAll({ supply: 100n, collateral: 40n });
+    expect(got.supply).toBeGreaterThan(100n);
+    expect(got.collateral).toBeGreaterThan(40n);
+  });
+
+  it("asks nothing of a kind that is not held — the pool rejects that request", () => {
+    expect(withdrawAll({ supply: 100n, collateral: 0n }).collateral).toBe(0n);
+    expect(withdrawAll({ supply: 0n, collateral: 40n }).supply).toBe(0n);
   });
 });
