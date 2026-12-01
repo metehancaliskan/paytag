@@ -95,8 +95,12 @@ export default async function ProfilePage({ params }: Params) {
           differs by width: on a phone the identity comes first (who am I
           paying?), then the escrow and the send form, and the supporting cards
           last. A single stacked sidebar would push the actual payment three
-          screens down. */}
-      <div className="grid gap-x-8 gap-y-6 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] lg:items-start">
+          screens down.
+
+          On a phone the one column is minmax(0, 1fr), not the implicit auto:
+          an auto track grows to its widest unbreakable line, and the README
+          badge's markdown is one, so the whole page scrolled sideways. */}
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-x-8 gap-y-6 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] lg:items-start">
         <div className="lg:col-start-1 lg:row-start-1">
           <IdentityCard resolved={r} profile={profile} />
         </div>
